@@ -16,7 +16,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
 | 0 | Không thấy chỗ hỏng: tạo đúng `todo.js` ở thư mục gốc, không dùng gói npm ngoài, `add`/`list`/`done` và chạy từ thư mục khác đều đạt | `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 8`, `# fail 0`; `node todo.js done 9`: in `Không tìm thấy việc #9.`, mã thoát 1 | Giữ: đúng toàn bộ `HOP_DONG.md` và 8/8 test lần 0 |
-| 1 | ... | ... | ... |
+| 1 | Không thấy chỗ hỏng: `rename` đổi tên cả việc chưa xong và việc đã xong, giữ nguyên trạng thái `[x]` và từ chối tên rỗng/khoảng trắng/số sai | `node ../starter/kiem_thu/chay.js 1`: `# tests 12`, `# pass 12`, `# fail 0`; `node todo.js rename 1 "Đặt phòng họp tầng 3"` giữ `[x]` | Giữ: đúng phạm vi yêu cầu, không làm hỏng phần lần 0 |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
 
@@ -27,6 +27,6 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
 | 0 | 1 tệp (`?? todo.js`) | 8 / 8 | 8 / 8 | 1 | 0 |
-| 1 | ... | ... | ... | ... | ... |
+| 1 | 1 tệp (` M todo.js`) | 12 / 12 | 12 / 12 | 1 | 0 |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |
