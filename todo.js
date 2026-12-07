@@ -27,6 +27,28 @@ function parseId(raw) {
   return Number(raw);
 }
 
+function validateDue(raw) {
+  if (typeof raw !== 'string') {
+    fail('Thiếu ngày hạn sau --due.');
+  }
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!match) {
+    fail('Ngày hạn phải có dạng YYYY-MM-DD.');
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (
+    dt.getUTCFullYear() !== year ||
+    dt.getUTCMonth() + 1 !== month ||
+    dt.getUTCDate() !== day
+  ) {
+    fail(`Ngày hạn không tồn tại: ${raw}.`);
+  }
+  return raw;
+}
+
 const [, , command, ...args] = process.argv;
 
 if (command === 'add') {
@@ -34,10 +56,23 @@ if (command === 'add') {
   if (typeof title !== 'string' || title.trim() === '') {
     fail('Tên việc không được rỗng.');
   }
+  let due = null;
+  if (args.length > 1) {
+    if (args[1] === '--due') {
+      if (args.length !== 3) {
+        fail('Thiếu ngày hạn sau --due.');
+      }
+      due = validateDue(args[2]);
+    } else {
+      fail(`Tham số không hợp lệ: ${args[1]}.`);
+    }
+  }
   const data = loadData();
   const id = data.nextId;
   data.nextId += 1;
-  data.items.push({ id, title: title.trim(), done: false });
+  const item = { id, title: title.trim(), done: false };
+  if (due) item.due = due;
+  data.items.push(item);
   saveData(data);
   console.log(`Đã thêm #${id}: ${title.trim()}`);
 } else if (command === 'list') {
@@ -48,7 +83,8 @@ if (command === 'add') {
     const sorted = [...data.items].sort((a, b) => a.id - b.id);
     for (const item of sorted) {
       const mark = item.done ? 'x' : ' ';
-      console.log(`#${item.id} [${mark}] ${item.title}`);
+      const duePart = item.due ? ` (hạn ${item.due})` : '';
+      console.log(`#${item.id} [${mark}] ${item.title}${duePart}`);
     }
   }
 } else if (command === 'done') {
