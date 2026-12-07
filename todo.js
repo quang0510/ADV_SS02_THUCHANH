@@ -66,6 +66,17 @@ switch (cmd) {
     console.log(`Đã xong #${id}: ${todo.title}`);
     break;
   }
+  case 'rename': {
+    const id = parseId(args[0]);
+    const title = cleanTitle(args[1]);
+    const store = loadStore();
+    const todo = store.todos.find(t => t.id === id);
+    if (!todo) fail(`Không tìm thấy việc #${id}.`);
+    todo.title = title;
+    saveStore(store);
+    console.log(`Đã đổi tên #${id}: ${todo.title}`);
+    break;
+  }
   default:
-    fail('Cách dùng: node todo.js <add|list|done> [tham số]');
+    fail('Cách dùng: node todo.js <add|list|done|rename> [tham số]');
 }
