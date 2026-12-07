@@ -111,6 +111,16 @@ if (command === 'add') {
   item.title = newTitle.trim();
   saveData(data);
   console.log(`Đã đổi tên #${id}: ${item.title}`);
+} else if (command === 'delete') {
+  const id = parseId(args[0]);
+  const data = loadData();
+  const index = data.items.findIndex((t) => t.id === id);
+  if (index === -1) {
+    fail(`Không tìm thấy việc #${id}.`);
+  }
+  const [removed] = data.items.splice(index, 1);
+  saveData(data);
+  console.log(`Đã xóa #${id}: ${removed.title}`);
 } else {
-  fail('Cách dùng: node todo.js <add|list|done|rename> [tham số]');
+  fail('Cách dùng: node todo.js <add|list|done|rename|delete> [tham số]');
 }
