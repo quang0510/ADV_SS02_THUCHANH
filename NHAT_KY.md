@@ -3,7 +3,7 @@
 Mức AI: AI-2 (làm cùng agent ở chế độ lập kế hoạch, ghi nhật ký).
 
 - Họ tên: Nguyễn Đăng Quang
-- Lớp: (điền lớp)
+- Lớp: CNTT1
 - Bản Claude Code (`claude --version`): Chưa cài Claude Code trên máy (thực hiện cùng AI agent ở chế độ lập kế hoạch và duyệt từng bước)
 - Chế độ đã dùng: Lập kế hoạch (Plan mode) -> Hỏi trước (Manual)
 - Ngày làm: 07/12/2026
