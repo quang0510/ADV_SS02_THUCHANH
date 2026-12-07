@@ -31,15 +31,36 @@ function cleanTitle(raw) {
   return raw.trim();
 }
 
+function parseDue(raw) {
+  if (typeof raw !== 'string') fail('Thiếu ngày hạn sau --due.');
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!m) fail('Ngày hạn phải có dạng YYYY-MM-DD.');
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== mo || dt.getUTCDate() !== d) {
+    fail(`Ngày hạn không có thật: ${raw}.`);
+  }
+  return raw;
+}
+
 const [, , cmd, ...args] = process.argv;
 
 switch (cmd) {
   case 'add': {
     const title = cleanTitle(args[0]);
+    let due = null;
+    if (args.length > 1) {
+      if (args[1] !== '--due' || args.length !== 3) {
+        fail('Cú pháp đúng: add "<tên việc>" [--due YYYY-MM-DD]');
+      }
+      due = parseDue(args[2]);
+    }
     const store = loadStore();
     const id = store.nextId;
     store.nextId += 1;
-    store.todos.push({ id, title, done: false });
+    const todo = { id, title, done: false };
+    if (due) todo.due = due;
+    store.todos.push(todo);
     saveStore(store);
     console.log(`Đã thêm #${id}: ${title}`);
     break;
@@ -51,7 +72,8 @@ switch (cmd) {
     } else {
       const sorted = [...store.todos].sort((a, b) => a.id - b.id);
       for (const t of sorted) {
-        console.log(`#${t.id} [${t.done ? 'x' : ' '}] ${t.title}`);
+        const suffix = t.due ? ` (hạn ${t.due})` : '';
+        console.log(`#${t.id} [${t.done ? 'x' : ' '}] ${t.title}${suffix}`);
       }
     }
     break;
