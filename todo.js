@@ -99,6 +99,16 @@ switch (cmd) {
     console.log(`Đã đổi tên #${id}: ${todo.title}`);
     break;
   }
+  case 'delete': {
+    const id = parseId(args[0]);
+    const store = loadStore();
+    const index = store.todos.findIndex(t => t.id === id);
+    if (index === -1) fail(`Không tìm thấy việc #${id}.`);
+    const [removed] = store.todos.splice(index, 1);
+    saveStore(store);
+    console.log(`Đã xóa #${id}: ${removed.title}`);
+    break;
+  }
   default:
-    fail('Cách dùng: node todo.js <add|list|done|rename> [tham số]');
+    fail('Cách dùng: node todo.js <add|list|done|rename|delete> [tham số]');
 }

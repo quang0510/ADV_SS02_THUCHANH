@@ -18,7 +18,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 | 0 | Không thấy chỗ hỏng. Kế hoạch đã bắt trước khi sửa mã: dùng `path.join(__dirname, 'todos.json')` để chạy được từ mọi thư mục, tách hàm `cleanTitle`/`parseId` để chặn tên chỉ có khoảng trắng và số không hợp lệ, lưu `nextId` tăng đều | `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 8`, `# fail 0` | Giữ: đúng toàn bộ `HOP_DONG.md` và 8/8 test lần 0 |
 | 1 | Không thấy chỗ hỏng. Kế hoạch đã bắt trước khi sửa mã: tái sử dụng `parseId` và `cleanTitle`, chỉ đổi thuộc tính `title` nên giữ nguyên trạng thái `[x]` và không ảnh hưởng việc khác | `node ../starter/kiem_thu/chay.js 1`: `# tests 12`, `# pass 12`, `# fail 0` | Giữ: đạt 12/12 test lần 0 đến 1 |
 | 2 | Không thấy chỗ hỏng. Kế hoạch đã bắt trước khi sửa mã: kiểm tra định dạng `YYYY-MM-DD` kết hợp `Date.UTC` để chặn ngày không có thật (`2026-02-30`, `2026-13-01`) và lưu chuỗi thuần nên không bị lệch ngày giữa các múi giờ | `node ../starter/kiem_thu/chay.js 2`: `# tests 19`, `# pass 19`, `# fail 0` | Giữ: đạt 19/19 test lần 0 đến 2 |
-| 3 | ... | ... | ... |
+| 3 | Không thấy chỗ hỏng. Kế hoạch đã bắt trước khi sửa mã: kiểm tra `index === -1` trước khi `splice` để không xóa nhầm phần tử cuối, không giảm `nextId` sau khi xóa nên không bao giờ dùng lại số cũ | `node ../starter/kiem_thu/chay.js 3`: `# tests 25`, `# pass 25`, `# fail 0` | Giữ: đạt 25/25 test toàn bộ 4 lần giao việc |
 
 ## 2. Số liệu từng lần
 
@@ -29,4 +29,4 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 | 0 | 1 tệp (`?? todo.js`) | 8 / 8 | 8 / 8 | 1 | 0 |
 | 1 | 1 tệp (` M todo.js`) | 12 / 12 | 12 / 12 | 1 | 0 |
 | 2 | 1 tệp (` M todo.js`) | 19 / 19 | 19 / 19 | 1 | 0 |
-| 3 | ... | ... | ... | ... | ... |
+| 3 | 1 tệp (` M todo.js`) | 25 / 25 | 25 / 25 | 1 | 0 |
